@@ -3,46 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rice Blast Detection</title>
+  <title>EQWE-AgriNet: Rice Leaf Blast Disease Detection</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <h1>🌾 Rice Blast Detection</h1>
-    <p class="sub">CLIP crop check → YOLO11m-Seg → Masked DINOv2 → Grad-CAM</p>
+    <h1>🌾 EQWE-AgriNet</h1>
+    <p class="sub">Rice Leaf Blast Disease Detection</p>
   </header>
 
-  <main>
-    <section class="card upload">
-      <label id="drop" class="drop">
-        <input id="file" type="file" accept="image/*" capture="environment" hidden />
-        <img id="preview" alt="" hidden />
-        <span id="dropText">📷 Click, drop or paste a rice leaf image</span>
-      </label>
-      <div class="btns">
-        <button id="predictBtn" disabled>🔍 Predict Disease</button>
-        <button id="clearBtn" class="ghost">🗑️ Clear</button>
-      </div>
-      <div id="status" class="status">🟡 Connecting to model server…</div>
-    </section>
+  <main class="card">
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="image/*" hidden />
+      <img id="preview" alt="" hidden />
+      <span id="dropText">📷 Click, drop or paste a rice leaf image</span>
+    </label>
 
-    <section class="card result" id="resultCard" hidden>
-      <div id="badge" class="badge"></div>
-      <pre id="resultText"></pre>
-      <div class="grid">
-        <figure><img id="overlay" alt="" /><figcaption>YOLO + DINO (green = blast)</figcaption></figure>
-        <figure><img id="masks" alt="" /><figcaption>All YOLO masks</figcaption></figure>
-        <figure><img id="best" alt="" /><figcaption>Best DINO candidate</figcaption></figure>
-      </div>
-      <button id="xaiBtn">🔥 Generate Grad-CAM + Grad-CAM++</button>
-      <div class="grid two" id="xaiGrid" hidden>
-        <figure><img id="cam" alt="" /><figcaption>Grad-CAM</figcaption></figure>
-        <figure><img id="campp" alt="" /><figcaption>Grad-CAM++</figcaption></figure>
-      </div>
-    </section>
+    <div class="btns">
+      <button id="predictBtn" disabled>Predict</button>
+      <button id="clearBtn" class="ghost">Clear</button>
+    </div>
+
+    <div id="result" class="result" hidden></div>
+    <div id="status" class="status">Connecting…</div>
   </main>
 
-  <footer>Backend: Hugging Face Space · Frontend: Netlify</footer>
   <script type="module" src="app.js"></script>
 </body>
 </html>
