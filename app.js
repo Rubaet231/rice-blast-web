@@ -12,13 +12,25 @@ let client = null, currentFile = null, busy = false;
 const setStatus = (t) => (statusEl.textContent = t);
 const updateButtons = () => (predictBtn.disabled = !client || !currentFile || busy);
 
+// Keep retrying while the Hugging Face Space wakes up from sleep
 async function connect() {
-  try {
-    client = await Client.connect(SPACE);
-    setStatus("Ready — upload a rice leaf image");
-  } catch (e) {
-    console.error(e);
-    setStatus("Server is waking up — please refresh in a minute.");
+  const start = Date.now();
+  const MAX_WAIT = 10 * 60 * 1000; // give up after 10 minutes
+  for (let attempt = 1; ; attempt++) {
+    try {
+      client = await Client.connect(SPACE);
+      setStatus("Ready — upload a rice leaf image");
+      break;
+    } catch (e) {
+      console.error(e);
+      const secs = Math.round((Date.now() - start) / 1000);
+      if (Date.now() - start > MAX_WAIT) {
+        setStatus("Server could not start. Please refresh the page later.");
+        break;
+      }
+      setStatus(`⏳ Server is waking up… please wait (${secs}s)`);
+      await new Promise((r) => setTimeout(r, 10000));
+    }
   }
   updateButtons();
 }
